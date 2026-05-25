@@ -1,0 +1,54 @@
+#ytsc-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 6px;
+  /* vertically center within the controls bar */
+  height: 100%;
+}
+
+.ytsc-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font-family: "YouTube Sans", "Roboto", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s, border-color 0.1s;
+  white-space: nowrap;
+  /* prevent YouTube's own styles from bleeding in */
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.ytsc-chip:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
+.ytsc-chip:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.ytsc-chip--active {
+  background: #fff;
+  border-color: #fff;
+  color: #0f0f0f;
+  font-weight: 700;
+}
+
+.ytsc-chip--active:hover {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #0f0f0f;
+}

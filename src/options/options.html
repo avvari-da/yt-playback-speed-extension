@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Speed Chips — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>YT Speed Chips</h1>
+      <p class="subtitle">Playback speed chips for YouTube with per-channel memory.</p>
+    </header>
+
+    <section class="card">
+      <h2>Global default speed</h2>
+      <p class="hint">Applied to channels with no saved override.</p>
+      <div class="speed-picker" id="globalPicker" role="group" aria-label="Global default speed">
+        <button class="speed-btn" data-speed="1">1x</button>
+        <button class="speed-btn" data-speed="1.25">1.25x</button>
+        <button class="speed-btn" data-speed="1.5">1.5x</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Behaviour</h2>
+      <label class="toggle-row">
+        <span class="toggle-label">
+          Save speed when clicking a chip
+          <span class="toggle-desc">Each chip click updates this channel's saved speed.</span>
+        </span>
+        <input type="checkbox" id="saveOnClick" />
+        <span class="toggle-track"></span>
+      </label>
+      <label class="toggle-row">
+        <span class="toggle-label">
+          Save speed on native YouTube change
+          <span class="toggle-desc">
+            When you use YouTube's gear menu or <kbd>Shift+&gt;</kbd> and land on
+            1x, 1.25x, or 1.5x, save it as this channel's default.
+          </span>
+        </span>
+        <input type="checkbox" id="saveOnNativeChange" />
+        <span class="toggle-track"></span>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Per-channel overrides</h2>
+      <p class="hint">
+        Speeds saved per channel. Click a chip on any YouTube video to create an override.
+      </p>
+      <div id="channelList">
+        <p class="empty-state" id="emptyState">No overrides yet — visit a channel and click a chip.</p>
+      </div>
+    </section>
+
+    <p class="footer-hint">
+      YouTube's built-in shortcuts <kbd>Shift+&gt;</kbd> / <kbd>Shift+&lt;</kbd>
+      always work and will keep the chips in sync.
+    </p>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

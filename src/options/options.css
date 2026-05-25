@@ -1,0 +1,227 @@
+:root {
+  --bg: #0f0f0f;
+  --surface: #1a1a1a;
+  --border: #333;
+  --text: #e8e8e8;
+  --text-muted: #888;
+  --accent: #ff0000;
+  --accent-fg: #fff;
+  --chip-active-bg: #fff;
+  --chip-active-color: #0f0f0f;
+  --radius: 10px;
+  --chip-radius: 20px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "YouTube Sans", "Roboto", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  min-width: 380px;
+  padding: 24px 0 40px;
+}
+
+.container {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+header { margin-bottom: 24px; }
+
+h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.subtitle { color: var(--text-muted); font-size: 13px; }
+
+h2 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.hint { color: var(--text-muted); font-size: 12px; margin-bottom: 12px; }
+
+/* Speed picker */
+.speed-picker {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.speed-btn {
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--chip-radius);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s, border-color 0.1s;
+}
+
+.speed-btn:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.speed-btn.is-active {
+  background: var(--chip-active-bg);
+  border-color: var(--chip-active-bg);
+  color: var(--chip-active-color);
+  font-weight: 700;
+}
+
+.speed-btn:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Toggle */
+.toggle-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  cursor: pointer;
+  border-top: 1px solid var(--border);
+}
+
+.toggle-row:first-of-type { border-top: none; }
+
+.toggle-label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toggle-desc { color: var(--text-muted); font-size: 12px; }
+
+.toggle-row input[type="checkbox"] { display: none; }
+
+.toggle-track {
+  flex-shrink: 0;
+  width: 38px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--border);
+  position: relative;
+  transition: background 0.2s;
+  margin-top: 2px;
+}
+
+.toggle-track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+.toggle-row input:checked ~ .toggle-track {
+  background: var(--accent);
+}
+
+.toggle-row input:checked ~ .toggle-track::after {
+  transform: translateX(16px);
+}
+
+/* Channel list */
+#channelList { margin-top: 8px; }
+
+.empty-state { color: var(--text-muted); font-size: 13px; font-style: italic; }
+
+.channel-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.channel-handle {
+  flex: 1;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.channel-speed-picker {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.channel-speed-btn {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--chip-radius);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s, border-color 0.1s;
+}
+
+.channel-speed-btn:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.channel-speed-btn.is-active {
+  background: var(--chip-active-bg);
+  border-color: var(--chip-active-bg);
+  color: var(--chip-active-color);
+  font-weight: 700;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+  border-radius: 4px;
+  transition: color 0.1s;
+}
+
+.remove-btn:hover { color: var(--text); }
+
+kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 11px;
+  font-family: monospace;
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.footer-hint {
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: center;
+  padding-top: 4px;
+}
