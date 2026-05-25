@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "YT Playback Speed Chips",
   "description": "Speed chips (1x·1.25x·1.5x) on the YouTube player bar. Per-channel memory, global default, and works alongside YouTube's built-in shortcuts.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "permissions": ["storage"],
   "host_permissions": ["*://*.youtube.com/*"],
   "content_scripts": [
