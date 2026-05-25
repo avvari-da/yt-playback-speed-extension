@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "YT Speed Chips",
-  "description": "One-click playback speed chips in the YouTube player with per-channel memory.",
+  "name": "YT Playback Speed Chips",
+  "description": "Speed chips (1x·1.25x·1.5x) on the YouTube player bar. Per-channel memory, global default, and works alongside YouTube's built-in shortcuts.",
   "version": "1.0.0",
   "permissions": ["storage"],
   "host_permissions": ["*://*.youtube.com/*"],
@@ -32,6 +32,6 @@
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
     },
-    "default_title": "YT Speed Chips"
+    "default_title": "YT Playback Speed Chips"
   }
 }

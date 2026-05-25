@@ -42,6 +42,30 @@ h1 {
 
 h2 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
 
+.usp-list {
+  list-style: none;
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.usp-list li {
+  color: var(--text-muted);
+  font-size: 13px;
+  padding-left: 16px;
+  position: relative;
+}
+
+.usp-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 11px;
+  top: 1px;
+}
+
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
